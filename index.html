@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>(function(){var p=location.pathname;if(location.protocol!=='file:'&&!/\/$/.test(p)&&!/\.html?$/i.test(p)){var b=document.createElement('base');b.href=p+'/';document.head.appendChild(b);}})();</script>
+  <title>Observatorio Territorial y Turístico de Chile · RAU Consultores</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#041a3d;
+      --panel:#072a5c;
+      --panel-hover:#0a3573;
+      --edge:#1b4683;
+      --ink:#ffffff;
+      --mute:#c3d6ef;
+      --big:#ffffff;
+      --acc:#7cc4f2;
+      --nat:#8cc63f;
+      --cul:#f39200;
+    }
+    *{box-sizing:border-box;min-width:0}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font:15px/1.5 "Source Sans 3",system-ui,-apple-system,sans-serif;
+      overflow-x:clip;
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+
+    /* Barra superior blanca institucional (réplica exacta de los visores) */
+    .logos{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      background:#fff;
+      margin:6px 6px 0;
+      padding:3px 18px;
+      height:42px;
+      border:1px solid var(--edge);
+    }
+    .logos .g{display:flex;align-items:center;gap:26px}
+    .logos img{height:30px;width:auto;display:block;object-fit:contain}
+    .logos img.rau{height:34px}
+    .logos .portal-tag{
+      font-size:12.5px;
+      font-weight:600;
+      color:#072a5c;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+    }
+
+    /* Franja azul marino institucional (réplica exacta de .top) */
+    .top{
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr);
+      align-items:stretch;
+      border:1px solid var(--edge);
+      background:var(--panel);
+      margin:6px 6px 0;
+    }
+    .logo{
+      width:58px;
+      display:grid;
+      place-items:center;
+      border-right:1px solid var(--edge);
+    }
+    .ttl{
+      padding:8px 16px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .ttl h1{
+      margin:0;
+      font-weight:400;
+      font-size:clamp(17px,1.8vw,22px);
+      line-height:1.15;
+      letter-spacing:.02em;
+    }
+    .ttl p{
+      margin:3px 0 0;
+      font-size:13.5px;
+      color:var(--mute);
+    }
+
+    /* Contenido principal */
+    main{
+      flex:1 0 auto;
+      width:100%;
+      max-width:1280px;
+      margin:0 auto;
+      padding:36px 24px 48px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .intro{
+      margin-bottom:28px;
+      border-left:3px solid var(--acc);
+      padding-left:16px;
+    }
+    .intro h2{
+      margin:0 0 4px;
+      font-weight:600;
+      font-size:clamp(19px,2vw,23px);
+      color:var(--ink);
+      letter-spacing:.01em;
+    }
+    .intro p{
+      margin:0;
+      color:var(--mute);
+      font-size:15px;
+      max-width:740px;
+    }
+
+    /* Cuadrícula responsiva de 3 tarjetas */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+    }
+
+    .dash-card{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      background:var(--panel);
+      border:1px solid var(--edge);
+      padding:24px 22px 22px;
+      text-decoration:none;
+      color:inherit;
+      transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+    }
+    .dash-card::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      height:3px;
+      background:var(--card-accent, var(--acc));
+      opacity:.85;
+      transition:opacity .18s ease;
+    }
+    .dash-card:hover{
+      transform:translateY(-3px);
+      background:var(--panel-hover);
+      border-color:var(--acc);
+      box-shadow:0 12px 28px rgba(2,12,30,.45);
+    }
+    .dash-card:hover::before{opacity:1}
+    .dash-card:focus-visible{
+      outline:2px solid var(--acc);
+      outline-offset:3px;
+    }
+
+    .card-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .icon-box{
+      width:52px;
+      height:52px;
+      display:grid;
+      place-items:center;
+      background:rgba(4,26,61,.65);
+      border:1px solid var(--edge);
+      color:var(--card-accent, var(--acc));
+      flex:none;
+    }
+    .badge{
+      font-size:11.5px;
+      font-weight:600;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:var(--mute);
+      background:rgba(4,26,61,.55);
+      border:1px solid var(--edge);
+      padding:3px 9px;
+      white-space:nowrap;
+    }
+
+    .dash-card h3{
+      margin:0 0 10px;
+      font-weight:600;
+      font-size:20px;
+      line-height:1.2;
+      color:var(--ink);
+    }
+    .dash-card .desc{
+      margin:0 0 18px;
+      font-size:14.5px;
+      line-height:1.5;
+      color:var(--mute);
+      flex:1 1 auto;
+    }
+
+    .sources{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-bottom:20px;
+    }
+    .sources span{
+      font-size:12px;
+      color:var(--acc);
+      background:rgba(124,196,242,.08);
+      border:1px solid rgba(124,196,242,.25);
+      padding:2px 8px;
+    }
+
+    .cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      width:100%;
+      padding:10px 14px;
+      background:rgba(124,196,242,.12);
+      border:1px solid var(--acc);
+      color:var(--ink);
+      font:600 14.5px "Source Sans 3",system-ui,sans-serif;
+      letter-spacing:.01em;
+      transition:background-color .15s ease,color .15s ease;
+    }
+    .dash-card:hover .cta{
+      background:var(--acc);
+      color:#041a3d;
+    }
+    .cta .arrow{
+      transition:transform .18s ease;
+    }
+    .dash-card:hover .cta .arrow{
+      transform:translateX(4px);
+    }
+
+    /* Pie institucional */
+    footer{
+      margin:0 6px 6px;
+      padding:10px 18px;
+      background:var(--panel);
+      border:1px solid var(--edge);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:10px;
+      font-size:12.5px;
+      color:var(--mute);
+    }
+    footer strong{color:var(--ink);font-weight:600}
+
+    @media (max-width:980px){
+      .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:700px){
+      .logos{height:auto;flex-wrap:wrap;justify-content:center;gap:10px;padding:6px 14px}
+      .logos img.rau{height:28px}
+      main{padding:24px 12px 32px}
+      .cards{grid-template-columns:1fr}
+      footer{justify-content:center;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="logos" role="group" aria-label="Instituciones participantes">
+    <div class="g">
+      <img class="rau" src="./logos/rau.png" alt="RAU Consultores en Turismo">
+    </div>
+    <span class="portal-tag">Portal de Visores Territoriales</span>
+  </div>
+
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg width="30" height="38" viewBox="0 0 30 38">
+        <path d="M15 1C7.3 1 1 7.2 1 14.9 1 25 15 37 15 37s14-12 14-22.1C29 7.2 22.7 1 15 1z" fill="#7cc4f2"/>
+        <circle cx="15" cy="14.5" r="5.5" fill="#072a5c"/>
+      </svg>
+    </div>
+    <div class="ttl">
+      <h1>OBSERVATORIO TERRITORIAL Y TURÍSTICO DE CHILE</h1>
+      <p>Plataforma de visualización de datos territoriales, socioeconómicos y turísticos · RAU Consultores</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-label="Selección de visores">
+      <h2>Seleccione un visor interactivo</h2>
+      <p>Explore cartografía temática, series estadísticas y brechas territoriales a escala nacional, regional y comunal a partir de fuentes oficiales.</p>
+    </section>
+
+    <section class="cards" aria-label="Dashboards disponibles">
+      <!-- Tarjeta 1: Atractivos Turísticos -->
+      <a class="dash-card" href="./Dashboard atractivos turísticos de Chile/index.html" style="--card-accent:#8cc63f">
+        <div class="card-top">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-6.5-5.6-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z"/>
+              <circle cx="12" cy="9.8" r="2.4"/>
+            </svg>
+          </div>
+          <span class="badge">Cartografía y Catastro</span>
+        </div>
+        <h3>Atractivos Turísticos de Chile</h3>
+        <p class="desc">Catastro Nacional de Atractivos Turísticos, SERNATUR. Consulta espacial por región, comuna, categoría, jerarquía, uso turístico, destinos y áreas protegidas.</p>
+        <div class="sources">
+          <span>SERNATUR</span>
+          <span>MMA / SNAP</span>
+          <span>BCN</span>
+        </div>
+        <span class="cta">Ingresar al visor <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <!-- Tarjeta 2: Indicadores Turísticos -->
+      <a class="dash-card" href="./Dashboard indicadores turísticos de Chile/index.html" style="--card-accent:#7cc4f2">
+        <div class="card-top">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20h18"/>
+              <rect x="5" y="11" width="3.5" height="9" rx=".5"/>
+              <rect x="10.25" y="7" width="3.5" height="13" rx=".5"/>
+              <rect x="15.5" y="4" width="3.5" height="16" rx=".5"/>
+            </svg>
+          </div>
+          <span class="badge">Estadísticas Sectoriales</span>
+        </div>
+        <h3>Indicadores Turísticos de Chile</h3>
+        <p class="desc">Turismo internacional, alojamiento, turismo interno, empresas y empleo · SERNATUR, INE y SII. Evolución regional, flujos intercomunales y actividad característica del turismo.</p>
+        <div class="sources">
+          <span>SERNATUR</span>
+          <span>INE</span>
+          <span>SII</span>
+        </div>
+        <span class="cta">Ingresar al visor <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+
+      <!-- Tarjeta 3: IDH Comunal -->
+      <a class="dash-card" href="./Dashboard IDH comunal de Chile/index.html" style="--card-accent:#f39200">
+        <div class="card-top">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3.6 9h16.8M3.6 15h16.8"/>
+              <path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>
+            </svg>
+          </div>
+          <span class="badge">Desarrollo Territorial</span>
+        </div>
+        <h3>IDH Comunal de Chile</h3>
+        <p class="desc">Índice de Desarrollo Humano y brechas territoriales a nivel comunal. Análisis comparativo por comuna y cruce espacial con destinos turísticos prioritarios.</p>
+        <div class="sources">
+          <span>PNUD</span>
+          <span>SERNATUR</span>
+          <span>Escala Comunal</span>
+        </div>
+        <span class="cta">Ingresar al visor <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <span><strong>RAU Consultores en Turismo</strong> · Observatorio Territorial y Turístico de Chile</span>
+    <span>Fuentes oficiales: SERNATUR · INE · SII · PNUD · MMA · BCN</span>
+  </footer>
+</body>
+</html>
