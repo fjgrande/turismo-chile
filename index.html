@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script>(function(){var p=location.pathname;if(location.protocol!=='file:'&&!/\/$/.test(p)&&!/\.html?$/i.test(p)){var b=document.createElement('base');b.href=p+'/';document.head.appendChild(b);}})();</script>
-  <title>Observatorio Territorial y Turístico de Chile · RAU Consultores</title>
+  <title>Atlas de indicadores turísticos de Chile y sus comunas · RAU Consultores</title>
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
@@ -121,10 +121,10 @@
       max-width:740px;
     }
 
-    /* Cuadrícula responsiva de 3 tarjetas */
+    /* Cuadrícula responsiva de 4 tarjetas (2×2 equilibrado) */
     .cards{
       display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-columns:repeat(2,minmax(0,1fr));
       gap:18px;
     }
 
@@ -289,8 +289,8 @@
       </svg>
     </div>
     <div class="ttl">
-      <h1>OBSERVATORIO TERRITORIAL Y TURÍSTICO DE CHILE</h1>
-      <p>Plataforma de visualización de datos territoriales, socioeconómicos y turísticos · RAU Consultores</p>
+      <h1>ATLAS DE INDICADORES TURÍSTICOS DE CHILE Y SUS COMUNAS</h1>
+      <p>Cartografía Turística para la Gestión Territorial · RAU Consultores</p>
     </div>
   </header>
 
@@ -366,12 +366,32 @@
         </div>
         <span class="cta">Ingresar al visor <span class="arrow" aria-hidden="true">→</span></span>
       </a>
+
+      <!-- Tarjeta 4: Turismo Internacional hacia Chile -->
+      <a class="dash-card" href="./Dashboard turismo internacional hacia Chile/index.html" style="--card-accent:#2dd4bf">
+        <div class="card-top">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.5l-8.5-4.5V4.5a1.5 1.5 0 0 0-3 0V12L2 16.5v2l8.5-2.5V20l-2 1.5V23l3.5-1 3.5 1v-1.5l-2-1.5v-4l8.5 2.5v-2z"/>
+            </svg>
+          </div>
+          <span class="badge">Mercados Emisores</span>
+        </div>
+        <h3>Turismo Internacional hacia Chile</h3>
+        <p class="desc">Llegadas de turistas extranjeros por mercado emisor, región y paso de ingreso (2013–2026). Mapa mundial de flujos, evolución mensual y rankings por país y control fronterizo.</p>
+        <div class="sources">
+          <span>SERNATUR</span>
+          <span>PDI</span>
+          <span>2013–2026</span>
+        </div>
+        <span class="cta">Ingresar al visor <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
     </section>
   </main>
 
   <footer>
-    <span><strong>RAU Consultores en Turismo</strong> · Observatorio Territorial y Turístico de Chile</span>
-    <span>Fuentes oficiales: SERNATUR · INE · SII · PNUD · MMA · BCN</span>
+    <span><strong>RAU Consultores en Turismo</strong> · Atlas de indicadores turísticos de Chile y sus comunas</span>
+    <span>Fuentes oficiales: SERNATUR · PDI · INE · SII · PNUD · MMA · BCN</span>
   </footer>
 </body>
 </html>

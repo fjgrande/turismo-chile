@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var p=location.pathname;if(location.protocol!=='file:'&&!/\/$/.test(p)&&!/\.html?$/i.test(p)){var b=document.createElement('base');b.href=p+'/';document.head.appendChild(b);}})();</script>
+<title>Turismo internacional hacia Chile · RAU Consultores</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url(images/marker-icon.png);
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+</style>
+<style>
+:root{color-scheme:dark;--bg:#041a3d;--panel:#072a5c;--edge:#1b4683;--ink:#fff;--mute:#c3d6ef;--acc:#7cc4f2;--up:#7ddc9c;--dn:#f29e8e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.logos{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;margin:6px 6px 0;padding:3px 22px;height:42px;border:1px solid var(--edge)}
+.logos img{height:34px;width:auto;display:block}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;border:1px solid var(--edge);background:var(--panel);margin:6px 6px 0}
+.logo{width:58px;display:grid;place-items:center;border-right:1px solid var(--edge)}
+.ttl{padding:6px 14px;display:flex;flex-direction:column;justify-content:center}.ttl h1{margin:0;font-weight:400;font-size:clamp(16px,1.6vw,20px);line-height:1.1}.ttl p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.sels{display:flex;flex-wrap:wrap}.sel{border-left:1px solid var(--edge);padding:6px 12px;min-width:120px;display:flex;flex-direction:column;justify-content:center}
+.sel label{font-size:13px}.sel select{font:14px "Source Sans 3",sans-serif;background:transparent;color:var(--mute);border:0;padding:2px 0;min-height:30px;cursor:pointer;max-width:200px}.sel select option,.sel select optgroup{background:var(--panel);color:var(--ink)}
+select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(200px,.7fr) minmax(0,3fr) minmax(250px,1.15fr);grid-template-rows:minmax(0,1.45fr) minmax(0,1fr);gap:6px;padding:6px;height:calc(100vh - 118px);min-height:720px}
+.card{background:var(--panel);border:1px solid var(--edge);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px 10px;overflow:hidden}
+.card .h{font-size:13px;line-height:1.25}.card .n{font-weight:300;font-size:clamp(26px,2.6vw,36px);line-height:1.05;margin:4px 0;font-variant-numeric:tabular-nums}.card .s{font-size:13px;color:var(--mute)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.kp{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;gap:6px;min-height:0}.kp .card{flex:1 1 0;min-height:0}
+#mapcard{grid-column:2;grid-row:1;position:relative;padding:0}#map{position:absolute;inset:0;background:#0b3a6e}
+.leaflet-container{background:#0b3a6e;font:inherit}.leaflet-bar a{background:#072a5c;color:var(--ink);border-color:var(--edge)}
+.leaflet-tooltip{background:#041a3d;color:#fff;border:1px solid var(--edge);font:13px "Source Sans 3",sans-serif}.leaflet-tooltip:before{display:none}
+.mt{position:absolute;top:10px;left:56px;z-index:500;display:flex;gap:0;border:1px solid var(--edge)}
+.mt button,.rt button{background:#072a5c;color:var(--mute);border:0;border-right:1px solid var(--edge);font:13px "Source Sans 3",sans-serif;padding:5px 10px;cursor:pointer}.mt button:last-child,.rt button:last-child{border-right:0}
+.mt button[aria-pressed=true],.rt button[aria-pressed=true]{background:var(--acc);color:#041a3d;font-weight:600}
+.mlg{position:absolute;left:10px;bottom:24px;z-index:500;background:rgba(4,26,61,.94);border:1px solid var(--edge);padding:8px 10px;font-size:12px;line-height:1.4;text-align:left;max-width:250px;opacity:.95}
+.mlg .gr{height:10px;width:200px;margin:4px 0 2px}.mlg .en{display:flex;justify-content:space-between;color:var(--mute)}
+.attr{position:absolute;right:0;bottom:0;z-index:500;background:rgba(4,26,61,.85);color:var(--mute);font-size:10.5px;padding:1px 6px}
+#rk{grid-column:3;grid-row:1/3;justify-content:flex-start;align-items:stretch;text-align:left}
+.rt{display:flex;border:1px solid var(--edge);margin:0 0 8px;align-self:flex-start}
+.ct{font-size:13px;color:var(--acc);font-weight:600;margin:0 0 6px;text-align:left;align-self:stretch}
+#rkl{overflow:auto;flex:1}
+.rb{display:grid;grid-template-columns:22px minmax(0,1fr) 64px;grid-template-rows:auto 6px;column-gap:6px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid rgba(124,196,242,.1);color:var(--ink);font:13px "Source Sans 3",sans-serif;padding:4px 2px;text-align:left;cursor:pointer}
+.rb:hover,.rb.on{background:rgba(124,196,242,.14)}.rb .i{color:var(--mute);text-align:right}.rb b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.rb small{color:var(--mute);font-weight:400}
+.rb .tr{grid-column:2/4;height:4px;background:rgba(255,255,255,.07)}.rb .tr s{display:block;height:100%;background:#fd8d3c;text-decoration:none}
+.bot{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px;min-height:0}
+.bot .card{justify-content:flex-start;align-items:stretch;text-align:left}
+.plg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute);margin:0 0 4px}.plg i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:3px}
+.ch{flex:1;min-height:0;position:relative}.ch svg{position:absolute;inset:0;width:100%;height:100%}
+.fn{font-size:11.5px;color:var(--mute);margin-top:4px}
+@media (max-width:1100px){.grid{grid-template-columns:1fr;grid-template-rows:auto;height:auto}.kp,#mapcard,#rk,.bot{grid-column:1;grid-row:auto}#mapcard{height:520px}.kp{flex-direction:row;flex-wrap:wrap}.kp .card{flex:1 1 200px;min-height:110px}.bot{grid-template-columns:1fr}.bot .card{height:300px}#rk{max-height:640px}.sel select{max-width:none}}
+@media (max-width:700px){.logos{height:auto;flex-wrap:wrap;justify-content:center;gap:12px}}
+.back-home{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;font:600 13px "Source Sans 3",system-ui,sans-serif;color:#072a5c;background:#f3f7fc;border:1px solid #c3d6ef;border-radius:3px;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.back-home:hover{background:#072a5c;color:#fff;border-color:#072a5c}
+.back-home:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<div class="logos" role="group" aria-label="Instituciones participantes"><img src="./logos/rau.png" alt="RAU Consultores en Turismo"><a class="back-home" href="../index.html">← Volver al inicio</a></div>
+<div class="top"><div class="logo" aria-hidden="true"><svg width="30" height="38" viewBox="0 0 30 38"><path d="M15 1C7.3 1 1 7.2 1 14.9 1 25 15 37 15 37s14-12 14-22.1C29 7.2 22.7 1 15 1z" fill="#7cc4f2"/><circle cx="15" cy="14.5" r="5.5" fill="#072a5c"/></svg></div>
+<div class="ttl"><h1>TURISMO INTERNACIONAL HACIA CHILE</h1><p>Llegadas de turistas extranjeros por mercado emisor, región y paso de ingreso · SERNATUR – PDI, 2013 a agosto de 2026</p></div>
+<div class="sels">
+<div class="sel"><label for="fY">Año</label><select id="fY"></select></div>
+<div class="sel"><label for="fM">Mes</label><select id="fM"><option value="">Todos</option></select></div>
+<div class="sel"><label for="fN">Mercado emisor</label><select id="fN"><option value="">Todos los mercados</option></select></div>
+<div class="sel"><label for="fR">Región de ingreso</label><select id="fR"><option value="">Todo Chile</option></select></div>
+<div class="sel"><label for="fT">Tipo de paso</label><select id="fT"><option value="">Todos</option></select></div>
+</div></div>
+<main class="grid">
+<div class="kp">
+<div class="card"><div class="h">Llegadas de turistas extranjeros</div><div class="n" id="k1">–</div><div class="s" id="k1s"></div></div>
+<div class="card"><div class="h">Variación interanual</div><div class="n" id="k2">–</div><div class="s" id="k2s"></div></div>
+<div class="card"><div class="h">Principal mercado emisor</div><div class="n" id="k3" style="font-size:clamp(20px,2vw,28px)">–</div><div class="s" id="k3s"></div></div>
+<div class="card"><div class="h">Ingreso por aeropuertos</div><div class="n" id="k4">–</div><div class="s" id="k4s"></div></div>
+<div class="card" style="flex:0 0 auto"><div class="s" style="font-size:11.5px;text-align:left"><b style="color:#fff">Fuente:</b> SERNATUR, en base a información de la PDI (Jefatura Nacional de Migraciones). Incluye estimación de chilenos residentes en el exterior y excluye el flujo de puertos marítimos.</div></div>
+</div>
+<div class="card" id="mapcard"><div id="map" role="region" aria-label="Mapa mundial de flujos de turistas hacia Chile"></div>
+<div class="mt" role="group" aria-label="Capa del mapa"><button data-v="f" aria-pressed="true">Flujos hacia Chile</button><button data-v="c" aria-pressed="false">Países emisores</button></div>
+<div class="mlg" id="mlg"></div><div class="attr">Límites: Natural Earth · WGS84 / Web Mercator</div></div>
+<div class="bot">
+<div class="card"><div class="ct" id="cmt">Llegadas por mes</div><div class="plg" id="cml"></div><div class="ch" id="cm"></div></div>
+<div class="card"><div class="ct" id="cat">Llegadas por año</div><div class="ch" id="ca"></div><div class="fn" id="caf"></div></div>
+</div>
+<div class="card" id="rk"><div class="rt" role="group" aria-label="Ranking"><button data-r="n" aria-pressed="true">Mercados</button><button data-r="p" aria-pressed="false">Pasos</button><button data-r="r" aria-pressed="false">Regiones</button></div><div class="ct" id="rkt"></div><div id="rkl"></div><div class="fn" id="rkf"></div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>{
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('es-CL');const f1=v=>v.toFixed(1).replace('.',',');
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const PAL=['#fff3b0','#fed976','#feb24c','#fd8d3c','#f03b20','#bd0026'];
+const tc=s=>s.toLowerCase().replace(/(^|[\s(\-.])([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bDe\b/g,'de').replace(/\bDel\b/g,'del').replace(/\bY\b/g,'y').replace(/\bLa\b/g,'la');
+const CONT={'AMERICA DEL SUR':'América del Sur','AMERICA DEL NORTE':'América del Norte','AMERICA CENTRAL':'América Central','CARIBE':'Caribe','EUROPA':'Europa','ASIA':'Asia','OCEANIA':'Oceanía','AFRICA':'África','MEDIO ORIENTE':'Medio Oriente','CHILE':'Chile (residentes en el exterior)','O. MUNDO':'Otros del mundo','O. CARIBE':'Otros del Caribe'};
+const NFIX={'EEUU':'Estados Unidos','FEDERACION RUSA':'Rusia','NUEVA ZELANDIA':'Nueva Zelanda','MAYNMAR':'Myanmar','CHILE':'Chilenos residentes en el exterior','HOLANDA':'Países Bajos','INGLATERRA':'Reino Unido (Inglaterra)'};
+let D,NN,NR,Y,FY,FM,FR,FT,FNI,FV,P;let sY,sM='',sN='',sR='',sT='',view='f',rkv='n';
+let map,CL,FL,WG=[];const DST=[-33.45,-70.67];
+const nname=i=>D.nat[i][4]||tc(D.nat[i][0]);
+fetch('./datos.json').then(r=>r.json()).then(d=>{D=d;init()});
+function init(){NN=D.nat.length;NR=D.reg.length;Y=D.Y;const k=D.F[0],n=k.length;FY=new Uint8Array(n);FM=new Uint8Array(n);FR=new Uint8Array(n);FT=new Uint8Array(n);FNI=new Uint16Array(n);FV=D.F[1];
+ for(let i=0;i<n;i++){let x=k[i];FNI[i]=x%NN;x=(x-FNI[i])/NN;FT[i]=x%3;x=(x-FT[i])/3;FR[i]=x%14;x=(x-FR[i])/14;FM[i]=x%12;FY[i]=(x-FM[i])/12;}
+ const NP=D.pasos.length,pk=D.PA[0];P={y:new Uint8Array(pk.length),p:new Uint16Array(pk.length),n:new Uint16Array(pk.length),v:D.PA[1]};
+ for(let i=0;i<pk.length;i++){let x=pk[i];P.n[i]=x%NN;x=(x-P.n[i])/NN;P.p[i]=x%NP;P.y[i]=(x-P.p[i])/NP;}
+ $('fY').innerHTML=Y.slice().reverse().map(y=>`<option value="${y}">${y}${D.nm[y]<12?' (ene–'+MES[D.nm[y]-1]+')':''}</option>`).join('');sY=2025;$('fY').value=sY;
+ $('fM').innerHTML+=MES.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+ const conts=[...new Set(D.nat.map(n=>n[1]))].filter(c=>c!=='CHILE').sort((a,b)=>(CONT[a]||a).localeCompare(CONT[b]||b,'es'));
+ $('fN').innerHTML+=`<optgroup label="Continentes">${conts.map(c=>`<option value="C:${esc(c)}">${esc(CONT[c]||tc(c))}</option>`).join('')}</optgroup>`+conts.map(c=>`<optgroup label="${esc(CONT[c]||tc(c))}">${D.nat.map((n,i)=>[n,i]).filter(([n])=>n[1]===c).sort((a,b)=>nname(a[1]).localeCompare(nname(b[1]),'es')).map(([n,i])=>`<option value="N:${i}">${esc(nname(i))}</option>`).join('')}</optgroup>`).join('')+`<optgroup label="Chile"><option value="N:${D.nat.findIndex(n=>n[0]==='CHILE')}">Chilenos residentes en el exterior</option></optgroup>`;
+ $('fR').innerHTML+=D.reg.map((r,i)=>[r,i]).sort((a,b)=>a[0][0].localeCompare(b[0][0])).map(([r,i])=>`<option value="${i}">${esc(r[2])}</option>`).join('');
+ $('fT').innerHTML+=D.types.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join('');
+ [['fY',v=>sY=+v],['fM',v=>sM=v],['fN',v=>sN=v],['fR',v=>sR=v],['fT',v=>sT=v]].forEach(([id,f])=>$(id).addEventListener('change',e=>{f(e.target.value);upd()}));
+ document.querySelectorAll('.mt button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;document.querySelectorAll('.mt button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMap()}));
+ document.querySelectorAll('.rt button').forEach(b=>b.addEventListener('click',()=>{rkv=b.dataset.r;document.querySelectorAll('.rt button').forEach(x=>x.setAttribute('aria-pressed',x===b));rank()}));
+ initMap();upd();window.addEventListener('resize',()=>{charts();map&&map.invalidateSize()});}
+const nOK=i=>!sN||(sN[0]==='N'?+sN.slice(2)===i:D.nat[i][1]===sN.slice(2));
+let S;
+function agg(){const yi=Y.indexOf(sY),nm=D.nm[sY],m=sM===''?-1:+sM,r=sR===''?-1:+sR,t=sT===''?-1:+sT;
+ const okN=new Uint8Array(NN);for(let i=0;i<NN;i++)okN[i]=nOK(i)?1:0;
+ const byN=new Float64Array(NN),byR=new Float64Array(NR),byT=new Float64Array(3),mon=Y.map(()=>new Float64Array(12)),yr=new Float64Array(Y.length);let tot=0,prev=0;
+ for(let i=0;i<FV.length;i++){const y=FY[i],mm=FM[i],rr=FR[i],tt=FT[i],n=FNI[i],v=FV[i];
+  const mOK=m<0||mm===m,rOK=r<0||rr===r,tOK=t<0||tt===t,nk=okN[n];
+  if(nk&&rOK&&tOK){mon[y][mm]+=v;if(mOK)yr[y]+=v;}
+  if(y===yi&&mOK&&mm<nm){if(rOK&&tOK)byN[n]+=v;if(nk&&tOK)byR[rr]+=v;if(nk&&rOK)byT[tt]+=v;if(nk&&rOK&&tOK)tot+=v;}
+  if(y===yi-1&&mOK&&mm<nm&&nk&&rOK&&tOK)prev+=v;}
+ return {yi,nm,m,byN,byR,byT,mon,yr,tot,prev};}
+function upd(){S=agg();const per=(sM!==''?MES[+sM]+' ':'')+sY+(sM===''&&D.nm[sY]<12?' (ene–'+MES[D.nm[sY]-1]+')':'');
+ $('k1').textContent=fmt(S.tot);$('k1s').textContent=per+' · '+filtTxt();
+ if(S.yi>0&&S.prev>0){const v=100*(S.tot-S.prev)/S.prev;$('k2').textContent=(v>=0?'+':'')+f1(v)+'%';$('k2').className='n '+(v>=0?'up':'dn');$('k2s').textContent=`vs ${sM!==''?MES[+sM]+' ':''}${sY-1}${sM===''&&D.nm[sY]<12?' (mismos meses)':''}: ${fmt(S.prev)}`}else{$('k2').textContent='–';$('k2').className='n';$('k2s').textContent='sin año anterior en la serie'}
+ let bi=-1,bv=0;S.byN.forEach((v,i)=>{if(nOK(i)&&v>bv){bv=v;bi=i}});const nt=S.tot;
+ $('k3').textContent=bi<0?'–':nname(bi);$('k3s').textContent=bi<0?'':`${fmt(bv)} llegadas · ${f1(100*bv/nt)}% ${sN?'de la selección':'del total'}`;
+ const tt=S.byT.reduce((a,b)=>a+b,0);$('k4').textContent=tt?f1(100*S.byT[0]/tt)+'%':'–';$('k4s').textContent=`Frontera Argentina ${tt?f1(100*S.byT[1]/tt):'–'}% · Frontera Norte ${tt?f1(100*S.byT[2]/tt):'–'}%`;
+ drawMap();rank();charts();}
+function filtTxt(){const a=[];if(sN)a.push(sN[0]==='N'?nname(+sN.slice(2)):(CONT[sN.slice(2)]||sN.slice(2)));if(sR!=='')a.push('ingreso por '+D.reg[+sR][2]);if(sT!=='')a.push(D.types[+sT]);return a.join(' · ')||'todos los mercados';}
+/* ---- mapa ---- */
+function shiftGeom(g){const s=c=>typeof c[0]==='number'?[c[0]-360,c[1]]:c.map(s);return {type:g.type,coordinates:s(g.coordinates)}}
+function initMap(){if(!window.L){$('map').innerHTML='<p style="padding:20px">No se pudo cargar el mapa.</p>';return}
+ map=L.map('map',{attributionControl:false,minZoom:1.5,maxZoom:7,zoomSnap:.25,worldCopyJump:false,maxBounds:[[-75,-330],[85,200]]});
+ map.fitBounds([[-55,-212],[71,45]]);map.createPane('w').style.zIndex=300;map.createPane('fl').style.zIndex=420;map.createPane('pt').style.zIndex=440;
+ L.control.scale({imperial:false,position:'bottomright'}).addTo(map);
+ fetch('./mundo.json').then(r=>r.json()).then(W=>{const F=[];W.features.forEach(f=>{F.push(f);const b=L.geoJSON(f).getBounds();if(b.getCenter().lng>40)F.push({type:'Feature',properties:f.properties,geometry:shiftGeom(f.geometry)})});
+  WG=L.geoJSON({type:'FeatureCollection',features:F},{pane:'w',style:{weight:.5,color:'#0b3a6e',fillColor:'#3a5f8c',fillOpacity:1},onEachFeature:(f,l)=>l.on('mouseover',e=>{l.setStyle({weight:1.6,color:'#fff'})}).on('mouseout',()=>l.setStyle({weight:.5,color:'#0b3a6e'}))}).addTo(map);
+  FL=L.layerGroup().addTo(map);drawMap();});}
+const A2N=()=>{const m={};D.nat.forEach((n,i)=>{if(n[2])(m[n[2]]=m[n[2]]||[]).push(i)});return m};let a2n=null;
+function brk(vals){const v=vals.filter(x=>x>0).sort((a,b)=>a-b);if(!v.length)return[];return [.2,.4,.6,.8,.95].map(q=>v[Math.min(v.length-1,Math.floor(q*v.length))])}
+function arc(o,d){const [a1,b1]=o,[a2,b2]=d,ma=(a1+a2)/2,mb=(b1+b2)/2,da=a2-a1,db=b2-b1,k=.25;const ca=ma-db*k,cb=mb+da*k;const pts=[];
+ for(let n=0;n<=40;n++){const t=n/40,u=1-t;pts.push([u*u*a1+2*u*t*ca+t*t*a2,u*u*b1+2*u*t*cb+t*t*b2])}return pts}
+function drawMap(){if(!map||!WG||!WG.eachLayer||!S)return;a2n=a2n||A2N();
+ const val={};Object.entries(a2n).forEach(([a,ix])=>{val[a]=ix.reduce((s,i)=>s+(nOK(i)?S.byN[i]:0),0)});
+ const br=brk(Object.values(val));const col=v=>{if(!v)return '#3a5f8c';let i=0;while(i<br.length&&v>br[i])i++;return PAL[i]};
+ const tot=S.tot;
+ WG.eachLayer(l=>{const a=l.feature.properties.a,v=val[a]||0;const isCL=a==='CHL';
+  l.setStyle({fillColor:isCL?'#1fb5a8':(view==='c'?col(v):(v?'#5a7fa8':'#3a5f8c')),fillOpacity:1});
+  l.unbindTooltip();l.bindTooltip(isCL?'<b>Chile</b> · país de destino':`<b>${esc(l.feature.properties.n)}</b><br>${v?fmt(v)+' llegadas · '+f1(100*v/tot)+'%':'Sin llegadas registradas'}`,{sticky:true});
+  l.off('click');if(!isCL&&a2n[a])l.on('click',()=>{const i=a2n[a].reduce((b,x)=>S.byN[x]>S.byN[b]?x:b,a2n[a][0]);sN='N:'+i;$('fN').value=sN;upd()})});
+ FL.clearLayers();
+ const dst=sR!==''?regC(D.reg[+sR][1]):DST;
+ if(view==='f'){const arr=D.nat.map((n,i)=>[i,S.byN[i]]).filter(([i,v])=>v>0&&D.nat[i][3]&&nOK(i)).sort((a,b)=>b[1]-a[1]).slice(0,sN?60:30);const mx=arr.length?arr[0][1]:1;
+  arr.slice().reverse().forEach(([i,v])=>{let o=D.nat[i][3].slice();if(o[1]>95)o[1]-=360;const w=1+11*Math.sqrt(v/mx);const c=PAL[Math.min(5,1+Math.floor(4.99*Math.sqrt(v/mx)))];
+   const pl=L.polyline(arc(o,dst),{pane:'fl',color:c,weight:w,opacity:.8,lineCap:'round'}).addTo(FL);
+   const cm=L.circleMarker(o,{pane:'pt',radius:2+w/2,color:'#fff',weight:1,fillColor:c,fillOpacity:1}).addTo(FL);
+   const tt=`<b>${esc(nname(i))} → Chile</b><br>${fmt(v)} llegadas · ${f1(100*v/tot)}%`;pl.bindTooltip(tt,{sticky:true});cm.bindTooltip(tt);
+   [pl,cm].forEach(x=>x.on('click',()=>{sN='N:'+i;$('fN').value=sN;upd()}))});
+  L.circleMarker(dst,{pane:'pt',radius:7,color:'#fff',weight:2,fillColor:'#1fb5a8',fillOpacity:1}).bindTooltip('<b>Chile</b>'+(sR!==''?' · ingreso por '+esc(D.reg[+sR][2]):'')).addTo(FL);
+  $('mlg').innerHTML=`<b>Flujos de turistas hacia Chile</b><div style="color:var(--mute)">${sN[0]==='N'?'Mercado seleccionado':sN?'Principales mercados de la selección':'30 principales mercados emisores'} · grosor y color según llegadas · ${esc(filtTxt())}</div>`;}
+ else{$('mlg').innerHTML=`<b>Llegadas por país emisor</b><div class="gr" style="background:linear-gradient(to right,${PAL.join(',')})"></div><div class="en"><span>${br.length?fmt(Math.min(...Object.values(val).filter(x=>x>0))):''}</span><span>${br.length?fmt(Math.max(...Object.values(val))):''}</span></div><div style="color:var(--mute)">Quintiles · gris: sin llegadas · verde agua: Chile</div>`}}
+const RC={15:[-18.5,-69.8],1:[-20.2,-69.3],2:[-23.6,-69.0],3:[-27.4,-69.9],4:[-30.3,-70.7],5:[-32.9,-70.6],13:[-33.4,-70.7],7:[-35.6,-71.2],8:[-37.4,-72.0],9:[-38.7,-71.9],14:[-40.0,-72.4],10:[-41.5,-72.5],11:[-45.6,-72.4],12:[-52.5,-71.5]};
+const regC=c=>RC[c]||DST;
+/* ---- ranking ---- */
+function rank(){if(!S)return;let rows=[],title='',foot='';const per=(sM!==''?MES[+sM]+' ':'')+sY;
+ if(rkv==='n'){const t=S.byN.reduce((a,b,i)=>a+(sN[0]!=='C'||nOK(i)?b:0),0);rows=[...S.byN].map((v,i)=>({i,v,l:nname(i),s:CONT[D.nat[i][1]]||''})).filter(r=>r.v>0&&(sN[0]!=='C'||nOK(r.i))).sort((a,b)=>b.v-a.v);rows.forEach(r=>r.p=100*r.v/t);title=`Mercados emisores · ${per}`;foot='Clic en un mercado para filtrarlo.'}
+ else if(rkv==='r'){const t=S.byR.reduce((a,b)=>a+b,0);rows=[...S.byR].map((v,i)=>({i,v,l:D.reg[i][2],s:''})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);rows.forEach(r=>r.p=100*r.v/t);title=`Región de ingreso · ${per}`;foot='Región donde está el paso fronterizo de ingreso. Clic para filtrar.'}
+ else{const yi=Y.indexOf(sY),r=sR===''?-1:+sR,t=sT===''?-1:+sT,acc=new Float64Array(D.pasos.length);for(let i=0;i<P.v.length;i++){if(P.y[i]!==yi||!nOK(P.n[i]))continue;const p=D.pasos[P.p[i]];if(r>=0&&p[1]!==r)continue;if(t>=0&&p[2]!==t)continue;acc[P.p[i]]+=P.v[i]}
+  const tt=acc.reduce((a,b)=>a+b,0);rows=[...acc].map((v,i)=>({i,v,l:D.pasos[i][0],s:D.reg[D.pasos[i][1]][2]+' · '+D.types[D.pasos[i][2]]})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v);rows.forEach(r=>r.p=100*r.v/tt);title=`Pasos de ingreso · ${sY}${D.nm[sY]<12?' (ene–'+MES[D.nm[sY]-1]+')':''}`;foot=sM!==''?'Los pasos se muestran por año completo (sin filtro de mes).':'Algunos pasos cambian de nombre entre años en la fuente.'}
+ const mx=rows.length?rows[0].v:1;$('rkt').textContent=title;$('rkf').textContent=foot;
+ const on=i=>(rkv==='n'&&sN==='N:'+i)||(rkv==='r'&&sR===String(i));
+ $('rkl').innerHTML=rows.map((r,k)=>`<button class="rb${on(r.i)?' on':''}" data-i="${r.i}"><span class="i">${k+1}</span><span>${esc(r.l)}${r.s?' <small>· '+esc(r.s)+'</small>':''}</span><b>${fmt(r.v)}<br><small>${f1(r.p)}%</small></b><span class="tr"><s style="width:${100*r.v/mx}%"></s></span></button>`).join('')||'<p class="s">Sin llegadas para estos filtros.</p>';
+ if(rkv!=='p')$('rkl').querySelectorAll('.rb').forEach(b=>b.addEventListener('click',()=>{const i=b.dataset.i;if(rkv==='n'){sN=sN==='N:'+i?'':'N:'+i;$('fN').value=sN}else{sR=sR===i?'':i;$('fR').value=sR}upd()}));}
+/* ---- gráficos ---- */
+function charts(){if(!S)return;mchart();ychart();}
+function axisY(mx){const st=[1,2,2.5,5,10];const raw=mx/4,p=Math.pow(10,Math.floor(Math.log10(raw||1)));const s=st.map(x=>x*p).find(x=>x>=raw)||10*p;return {top:s*4,step:s}}
+const sh=v=>v>=1e6?f1(v/1e6)+' M':v>=1e4?fmt(v/1e3)+' mil':fmt(v);
+function mchart(){const el=$('cm'),W=el.clientWidth||400,H=el.clientHeight||200,L0=48,R0=8,T0=8,B0=20;const yi=S.yi,cur=[...S.mon[yi]].slice(0,D.nm[sY]),pr=yi>0?[...S.mon[yi-1]]:null;
+ $('cmt').textContent=`Llegadas por mes · ${sY}`+(yi>0?` vs ${sY-1}`:'');$('cml').innerHTML=`<span><i style="background:#fd8d3c;height:3px"></i>${sY}</span>`+(pr?`<span><i style="background:#8a97a8"></i>${sY-1}</span>`:'');
+ const mx=Math.max(1,...cur,...(pr||[0])),{top,step}=axisY(mx);const x=i=>L0+(W-L0-R0)*i/11,y=v=>T0+(H-T0-B0)*(1-v/top);let g='';
+ for(let v=0;v<=top+1e-9;v+=step)g+=`<line x1="${L0}" x2="${W-R0}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.1)"/><text x="${L0-5}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#c3d6ef">${sh(v)}</text>`;
+ MES.forEach((m,i)=>g+=`<text x="${x(i)}" y="${H-5}" text-anchor="middle" font-size="11" fill="${S.m===i?'#fff':'#c3d6ef'}" font-weight="${S.m===i?700:400}">${m}</text>`);
+ const line=(a,c,w)=>`<polyline points="${a.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}"/>`+a.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${c}"><title>${MES[i]}: ${fmt(v)}</title></circle>`).join('');
+ if(pr)g+=line(pr,'#8a97a8',1.8);g+=line(cur,'#fd8d3c',2.6);
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Llegadas mensuales">${g}</svg>`;}
+function ychart(){const el=$('ca'),W=el.clientWidth||400,H=el.clientHeight||200,L0=48,R0=6,T0=16,B0=20;
+ let ys=Y.map((y,i)=>({y,v:S.yr[i],p:D.nm[y]<12&&sM===''}));
+ const plain=sR===''&&sT===''&&sM==='';let old=null;
+ if(plain){if(!sN)old=D.old._T;else{const ix=D.nat.map((n,i)=>i).filter(i=>nOK(i)&&D.old[i]);if(ix.length&&(sN[0]==='C'||ix.length===1))old=[0,1,2,3,4].map(k=>ix.reduce((s,i)=>s+D.old[i][k],0))}}
+ if(old)ys=[2008,2009,2010,2011,2012].map((y,k)=>({y,v:old[k],p:false})).concat(ys);
+ if(sM!==''&&D.nm[2026]<=+sM)ys=ys.filter(r=>r.y!==2026);
+ $('cat').textContent='Llegadas por año'+(sM!==''?' · mes de '+MES[+sM]:'');$('caf').textContent=(ys.some(r=>r.p)?'* 2026 incluye solo enero a '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre'][D.nm[2026]-1]+'. ':'')+(old?'':'Serie desde 2013 para filtros de región, paso o mes.');
+ const mx=Math.max(1,...ys.map(r=>r.v)),{top,step}=axisY(mx),bw=(W-L0-R0)/ys.length,y=v=>T0+(H-T0-B0)*(1-v/top);let g='';
+ for(let v=0;v<=top+1e-9;v+=step)g+=`<line x1="${L0}" x2="${W-R0}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.1)"/><text x="${L0-5}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#c3d6ef">${sh(v)}</text>`;
+ ys.forEach((r,i)=>{const x=L0+i*bw+bw*.14,w=bw*.72,on=r.y===sY;g+=`<rect x="${x}" y="${y(r.v)}" width="${w}" height="${y(0)-y(r.v)}" fill="${on?'#fd8d3c':'#4f7fb8'}" opacity="${r.p?.6:1}" style="cursor:pointer" data-y="${r.y}"><title>${r.y}${r.p?' (parcial)':''}: ${fmt(r.v)} llegadas</title></rect>`;
+  if(ys.length<=14||i%2===0||on)g+=`<text x="${x+w/2}" y="${H-5}" text-anchor="middle" font-size="11" fill="${on?'#fff':'#c3d6ef'}" font-weight="${on?700:400}">${ys.length>14?"'"+String(r.y).slice(2):r.y}${r.p?'*':''}</text>`});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Llegadas anuales">${g}</svg>`;
+ el.querySelectorAll('rect[data-y]').forEach(r=>r.addEventListener('click',()=>{const yy=+r.dataset.y;if(Y.includes(yy)){sY=yy;$('fY').value=yy;upd()}}));}
+}</script></body></html>
